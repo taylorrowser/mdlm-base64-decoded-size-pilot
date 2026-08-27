@@ -6,6 +6,8 @@ const cli = new URL('./base64-decoded-size.mjs', import.meta.url);
 const fixtures = new Map([
   ['TWFu', new URL('../pilot/canonical.b64', import.meta.url).pathname],
   ['AB==', new URL('../pilot/noncanonical-pad-bits.b64', import.meta.url).pathname],
+  ['boundary', new URL('../pilot/boundary.b64', import.meta.url).pathname],
+  ['oversized', new URL('../pilot/oversized.b64', import.meta.url).pathname],
 ]);
 const args = process.argv.slice(2);
 let forwarded = [];
