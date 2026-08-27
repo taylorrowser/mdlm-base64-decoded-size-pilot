@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
@@ -12,12 +12,15 @@ const entrypoint = new URL('../bin/pilot-interface.mjs', import.meta.url);
 async function invoke(args) {
   const cwd = await mkdtemp(path.join(tmpdir(), 'base64-pilot-interface-'));
   try {
+    let result;
     try {
-      const result = await execute(process.execPath, [entrypoint.pathname, ...args], { cwd, encoding: 'buffer' });
-      return { status: 0, stdout: result.stdout, stderr: result.stderr };
+      const output = await execute(process.execPath, [entrypoint.pathname, ...args], { cwd, encoding: 'buffer' });
+      result = { status: 0, stdout: output.stdout, stderr: output.stderr };
     } catch (error) {
-      return { status: error.code, stdout: error.stdout, stderr: error.stderr };
+      result = { status: error.code, stdout: error.stdout, stderr: error.stderr };
     }
+    assert.deepEqual(await readdir(cwd), []);
+    return result;
   } finally {
     await rm(cwd, { recursive: true, force: true });
   }
