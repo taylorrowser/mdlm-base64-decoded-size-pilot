@@ -20,6 +20,16 @@ Success writes one compact JSON object to standard output. Invalid Base64 and us
 
 The whole file is the encoded value. Whitespace, Base64URL characters, malformed or unnecessary padding, and nonzero unused pad bits are invalid. The maximum encoded input size is 1,048,576 bytes.
 
+## Public pilot interface
+
+A fresh checkout can run controlled black-box cases from a fresh temporary directory. Pass one UTF-8 Base64 value to the public pilot entrypoint.
+
+```sh
+node /path/to/checkout/bin/pilot-interface.mjs TWFu
+```
+
+The entrypoint writes the supplied value to the temporary working directory and invokes the file-based CLI. Omit the value to exercise missing-operand rejection. Add a second argument to exercise extra-operand rejection.
+
 ## Test
 
 ```sh
