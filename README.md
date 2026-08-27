@@ -28,7 +28,7 @@ A fresh checkout can run controlled black-box cases from a fresh temporary direc
 node /path/to/checkout/bin/pilot-interface.mjs TWFu
 ```
 
-The entrypoint maps each declared case token to an exact committed fixture and invokes the file-based CLI. It does not write to the fresh working directory. Omit the value to exercise missing-operand rejection. Add a second argument to exercise extra-operand rejection.
+The Base64 entrypoint maps each declared case token to an exact committed fixture and invokes the file-based CLI. The argument entrypoint forwards declared help and usage tokens. Neither entrypoint writes to the fresh working directory. Omit the value to exercise missing-operand rejection. Add a second argument to exercise extra-operand rejection.
 
 ## Test
 
