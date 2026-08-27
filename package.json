@@ -1,0 +1,15 @@
+{
+  "name": "base64-decoded-size",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "base64-decoded-size": "bin/base64-decoded-size.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
